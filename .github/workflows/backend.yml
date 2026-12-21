@@ -174,7 +174,7 @@ jobs:
           environment_name: anyhasher-backend-env
           version_label: ${{ github.run_number }}-${{ github.sha }}
           region: eu-west-1
-          existing_bucket_name: anyhasher-deployments
+#          existing_bucket_name: anyhasher-deployments
           deployment_package: backend/build/artifact.zip
 
   verify-production:
