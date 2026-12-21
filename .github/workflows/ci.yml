@@ -61,3 +61,30 @@ jobs:
 
       - name: Lint the code
         run: cd backend && npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x          
+
+      - name: Cache Node Modules
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: backend/node_modules
+          key: node-modules-cache-${{ hashFiles('backend/package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: cd backend && npm ci
+
+      - name: Run tests
+        run: cd backend && npm test
+          
+
