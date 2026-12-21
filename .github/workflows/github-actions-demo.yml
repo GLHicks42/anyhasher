@@ -29,8 +29,8 @@ jobs:
             - name: Generate Artifact
               run: cd backend/build && zip -r artifact.zip ./ -x '*.git*'
 
-            - name: Store Artifact
-                uses: actions/upload-artifact@v3
-                with:
-                    name: backend-artifact
-                    path: backend/build/artifact.zip
+            - name: Store Artifact 
+              uses: actions/upload-artifact@v3
+              with:
+                name: backend-artifact
+                path: backend/build/artifact.zip
