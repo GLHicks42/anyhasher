@@ -59,7 +59,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: cd backend && npm ci
 
-      - name: Lint the code
+      - name: Static Analysis (ESLint)
         run: cd backend && npm run lint
 
   test:
@@ -87,7 +87,7 @@ jobs:
 
       - name: Run tests
         run: cd backend && npm test
-  
+
   security-audit:
     needs: [build]
     runs-on: ubuntu-latest
@@ -95,7 +95,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Run security audit
-        run: cd backend && npm audit --audit-level=high
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
 
+      - name: Dependency Vulnerability Audit
+        run: cd backend && npm audit --omit=dev --audit-level=moderate
 
+  static-security-analysis:
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
