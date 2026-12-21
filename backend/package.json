@@ -20,7 +20,7 @@
     "babel": "^6.23.0",
     "bluebird": "^3.7.2",
     "chalk": "^5.1.2",
-    "cheerio": "^1.0.0-rc.12",
+    "cheerio": "^0.22.0",
     "commander": "^9.4.1",
     "cors": "^2.8.5",
     "debug": "^4.3.4",
