@@ -6,16 +6,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20.x
+          node-version: 26.x
 
       - name: Cache Node Modules
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: backend/node_modules
           key: node-modules-cache-${{ hashFiles('backend/package-lock.json') }}
@@ -31,7 +31,7 @@ jobs:
         run: cd backend/build && zip -r artifact.zip ./ -x '*.git*'
 
       - name: Store Artifact 
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-artifact
           path: backend/build/artifact.zip
@@ -41,16 +41,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20.x          
+          node-version: 26.x          
 
       - name: Cache Node Modules
         id: cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: backend/node_modules
           key: node-modules-cache-${{ hashFiles('backend/package-lock.json') }}
