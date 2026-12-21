@@ -87,5 +87,15 @@ jobs:
 
       - name: Run tests
         run: cd backend && npm test
+  
+  security-audit:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run security audit
+        run: cd backend && npm audit --audit-level=high
 
 
